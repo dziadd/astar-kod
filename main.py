@@ -17,7 +17,7 @@ class Node:
         self.h = 0
         self.f = 0
 
-def heuristic(a, b):
+def heurystyka(a, b):
     return math.sqrt((a[0] - b[0])**2 + (a[1] - b[1])**2)
 
 
@@ -54,7 +54,7 @@ def astar():
     grid = wczytajgrid("grid.txt")
 
     node_startowy = Node(start[0], start[1], 0)
-    node_startowy.h = heuristic(start, cel)
+    node_startowy.h = heurystyka(start, cel)
     node_startowy.f = node_startowy.g + node_startowy.h
 
     lista_otwarta = [node_startowy]
@@ -100,7 +100,7 @@ def astar():
                 continue
 
             sg = node.g + 1
-            sh = heuristic((sx, sy), cel)
+            sh = heurystyka((sx, sy), cel)
             sf = sg + sh
 
             w_otwartej = False
@@ -136,6 +136,7 @@ if __name__ == '__main__':
     print("-----------------------")
     grid = wczytajgrid("grid.txt")
     wyswietl_grid(grid)
+
 
 
 
